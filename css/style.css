@@ -1,0 +1,152 @@
+:root {
+  --azul-escuro: #1e2a3a;
+  --fundo: #f3f5f8;
+  --card: #ffffff;
+  --texto: #1f2937;
+  --texto-suave: #6b7280;
+  --borda: #e5e7eb;
+  --destaque: #0ea5a4;
+  --aberto: #3b82f6;
+  --andamento: #f59e0b;
+  --resolvido: #10b981;
+  --fechado: #9ca3af;
+  --perigo: #ef4444;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+  padding-bottom: 70px;
+}
+
+/* ---------- Topo e menu ---------- */
+.topo {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 12px;
+  padding: 16px 32px; background: var(--azul-escuro); color: #fff;
+}
+.logo { font-size: 1.4rem; }
+.logo span { color: var(--destaque); }
+.menu { display: flex; gap: 8px; flex-wrap: wrap; }
+.menu-item {
+  background: transparent; border: 1px solid transparent; color: #cbd5e1;
+  padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: .95rem;
+}
+.menu-item:hover { color: #fff; border-color: #334155; }
+.menu-item.ativo { background: var(--destaque); color: #fff; }
+
+/* ---------- Telas ---------- */
+main { max-width: 1100px; margin: 0 auto; padding: 32px 24px; }
+.tela { display: none; }
+.tela.ativa { display: block; }
+.tela h2 { margin-bottom: 20px; }
+.tela h3 { margin: 28px 0 12px; }
+.vazio { color: var(--texto-suave); font-style: italic; }
+
+/* ---------- Indicadores do dashboard ---------- */
+.indicadores { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; }
+.indicador-card {
+  background: var(--card); border-radius: 10px; padding: 18px;
+  border-top: 4px solid var(--destaque); box-shadow: 0 1px 3px rgba(0, 0, 0, .08);
+}
+.indicador-card .numero { font-size: 2rem; font-weight: 700; }
+.indicador-card .rotulo { color: var(--texto-suave); font-size: .9rem; }
+.indicador-card.perigo { border-top-color: var(--perigo); }
+.indicador-card.perigo .numero { color: var(--perigo); }
+
+/* ---------- Cards ---------- */
+.grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.card {
+  display: flex; flex-direction: column; gap: 8px;
+  background: var(--card); border-radius: 10px; padding: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .08); border-left: 6px solid var(--fechado);
+}
+.card.status-aberto { border-left-color: var(--aberto); }
+.card.status-em_andamento { border-left-color: var(--andamento); }
+.card.status-resolvido { border-left-color: var(--resolvido); }
+.card.status-fechado { border-left-color: var(--fechado); opacity: .85; }
+.card.contrato-inativo { border-left-color: var(--perigo); }
+.card.contrato-ativo { border-left-color: var(--resolvido); }
+.card h4 { font-size: 1.05rem; }
+.card h4[data-acao] { cursor: pointer; }
+.card h4[data-acao]:hover { color: var(--destaque); }
+.card .meta { color: var(--texto-suave); font-size: .85rem; }
+.card .acoes { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; padding-top: 8px; }
+
+/* ---------- Selos ---------- */
+.selos { display: flex; gap: 6px; flex-wrap: wrap; }
+.selo {
+  font-size: .72rem; font-weight: 600; text-transform: uppercase;
+  padding: 3px 8px; border-radius: 999px; background: var(--borda);
+}
+.selo.prioridade-critica { background: #fee2e2; color: #b91c1c; }
+.selo.prioridade-alta { background: #ffedd5; color: #c2410c; }
+.selo.prioridade-media { background: #fef9c3; color: #a16207; }
+.selo.prioridade-baixa { background: #dcfce7; color: #15803d; }
+.selo.atrasado { background: var(--perigo); color: #fff; }
+.selo.contrato-ativo { background: #dcfce7; color: #15803d; }
+.selo.contrato-inativo { background: #fee2e2; color: #b91c1c; }
+
+/* ---------- Formulários e botões ---------- */
+.barra { display: flex; gap: 12px; align-items: end; margin-bottom: 16px; }
+.formulario {
+  display: grid; gap: 14px; max-width: 600px;
+  background: var(--card); padding: 20px; border-radius: 10px; box-shadow: 0 1px 3px rgba(0, 0, 0, .08);
+}
+.formulario.em-linha {
+  max-width: none; margin-bottom: 24px; align-items: end;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+label { display: flex; flex-direction: column; gap: 6px; font-size: .9rem; font-weight: 600; }
+input, select, textarea {
+  font: inherit; font-weight: 400; padding: 9px 10px;
+  border: 1px solid var(--borda); border-radius: 6px; background: #fff;
+}
+textarea { min-height: 90px; resize: vertical; }
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--destaque); border-color: transparent; }
+.botao {
+  background: var(--destaque); color: #fff; border: none; cursor: pointer;
+  padding: 10px 16px; border-radius: 6px; font-weight: 600;
+}
+.botao:hover { filter: brightness(.92); }
+.botao.secundario { background: var(--borda); color: var(--texto); }
+.botao.perigo { background: var(--perigo); }
+.botao.pequeno { padding: 6px 10px; font-size: .8rem; }
+
+/* ---------- Painel de detalhe ---------- */
+.detalhe {
+  display: none; margin-bottom: 20px; padding: 20px;
+  background: var(--card); border-radius: 10px; border: 2px solid var(--destaque);
+}
+.detalhe.visivel { display: block; }
+.detalhe .cabecalho { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+.detalhe dl { display: grid; grid-template-columns: 140px 1fr; gap: 6px 12px; margin-top: 12px; }
+.detalhe dt { font-weight: 600; color: var(--texto-suave); }
+
+/* ---------- Aviso (mensagens de sucesso/erro) ---------- */
+.aviso {
+  position: fixed; right: 24px; bottom: 80px; max-width: 360px;
+  padding: 12px 18px; border-radius: 8px; color: #fff; background: var(--resolvido);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .2);
+  opacity: 0; transform: translateY(10px); transition: all .25s; pointer-events: none;
+}
+.aviso.visivel { opacity: 1; transform: translateY(0); }
+.aviso.erro { background: var(--perigo); }
+
+/* ---------- Rodapé: indicador de chamadas à API ---------- */
+.rodape-api {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 12px 32px; background: var(--azul-escuro); color: #cbd5e1; font-size: .9rem;
+}
+.historico-api { display: flex; gap: 8px; flex-wrap: wrap; }
+.historico-api code {
+  font-family: Consolas, monospace; color: #fff; background: #334155;
+  padding: 3px 10px; border-radius: 4px; opacity: .55;
+}
+.historico-api code.recente { opacity: 1; font-weight: 700; }
+.historico-api code.sucesso { background: #047857; }
+.historico-api code.erro { background: #b91c1c; }

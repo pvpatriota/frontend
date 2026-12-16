@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Helpdesk TI</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topo">
+    <h1 class="logo">Helpdesk<span>TI</span></h1>
+    <nav class="menu">
+      <button class="menu-item" data-tela="dashboard">Dashboard</button>
+      <button class="menu-item" data-tela="chamados">Chamados</button>
+      <button class="menu-item" data-tela="novo-chamado">Novo Chamado</button>
+      <button class="menu-item" data-tela="clientes">Clientes</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="tela-dashboard" class="tela">
+      <h2>Painel de chamados</h2>
+      <div id="indicadores" class="indicadores"></div>
+      <h3>Chamados atrasados</h3>
+      <div id="lista-atrasados" class="grade"></div>
+    </section>
+
+    <section id="tela-chamados" class="tela">
+      <h2>Chamados</h2>
+      <div class="barra">
+        <label>Filtrar por status
+          <select id="filtro-status">
+            <option value="">Todos</option>
+            <option value="aberto">Aberto</option>
+            <option value="em_andamento">Em andamento</option>
+            <option value="resolvido">Resolvido</option>
+            <option value="fechado">Fechado</option>
+          </select>
+        </label>
+      </div>
+      <div id="detalhe-chamado" class="detalhe"></div>
+      <div id="lista-chamados" class="grade"></div>
+    </section>
+
+    <section id="tela-novo-chamado" class="tela">
+      <h2>Novo chamado</h2>
+      <form id="form-chamado" class="formulario">
+        <label>Título <input name="titulo" required maxlength="120"></label>
+        <label>Descrição <textarea name="descricao"></textarea></label>
+        <label>Cliente <select name="cliente_id" id="select-cliente" required></select></label>
+        <label>Categoria <select name="categoria_id" id="select-categoria" required></select></label>
+        <label>Prioridade
+          <select name="prioridade" required>
+            <option value="baixa">Baixa (prazo de 5 dias)</option>
+            <option value="media" selected>Média (prazo de 3 dias)</option>
+            <option value="alta">Alta (prazo de 1 dia)</option>
+            <option value="critica">Crítica (prazo de 4 horas)</option>
+          </select>
+        </label>
+        <button type="submit" class="botao">Abrir chamado</button>
+      </form>
+    </section>
+
+    <section id="tela-clientes" class="tela">
+      <h2>Clientes</h2>
+      <form id="form-cliente" class="formulario em-linha">
+        <label>Nome <input name="nome" required></label>
+        <label>E-mail <input name="email" type="email"></label>
+        <label>Telefone <input name="telefone"></label>
+        <button type="submit" class="botao">Cadastrar</button>
+      </form>
+      <div id="lista-clientes" class="grade"></div>
+    </section>
+  </main>
+
+  <div id="aviso" class="aviso"></div>
+
+  <footer class="rodape-api">
+    <span>Chamadas à API:</span>
+    <div id="historico-api" class="historico-api"><code>nenhuma ainda</code></div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
